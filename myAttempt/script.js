@@ -1,17 +1,20 @@
-
-
-document.getElementById("check").addEventListener("click", function(){
+document.getElementById("check").addEventListener("click", function() {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const email = document.getElementById("email");
+  const emailValue = document.getElementById("email").value.trim();
   const result = document.getElementById("result");
 
+  if (!emailValue) {
+    result.textContent = "Please enter an email address.";
+    result.style.color = "blue";
+    return;
+  }
 
   // Check Validation
-  if (emailRegex.test(email)) {
-    result.textContent = "Email is invalid!"
+  if (emailRegex.test(emailValue)) {
+    result.textContent = "Success!"
     result.style.color = "green"
   } else {
-    result.textContent = `${email} is invalid.`
-    result.style.color = "black"
+    result.textContent = `${emailValue} is invalid.`
+    result.style.color = "red"
   }
-}
+});
